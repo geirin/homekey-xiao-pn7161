@@ -8,3 +8,4 @@ enclosure/out/
 fp-info-cache
 *.kicad_prl
 __pycache__/
+.DS_Store
