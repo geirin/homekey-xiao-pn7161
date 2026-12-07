@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="660" viewBox="0 0 1050 660" font-family="Helvetica, Arial, sans-serif">
+<rect width="1050" height="660" fill="#ffffff"/>
+<text x="525.0" y="34" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">HomeKey XIAO + PN7161 carrier – connections</text>
+<text x="525.0" y="58" font-size="14" text-anchor="middle" fill="#555">Rev E (XIAO ESP32-C3) and rev F (XIAO ESP32-C6). Same copper; only the GPIO numbers differ.</text>
+<rect x="40" y="100" width="290" height="456" rx="8" fill="#f2f5fa" stroke="#334" stroke-width="1.5"/>
+<text x="185.0" y="90" font-size="15" font-weight="bold" text-anchor="middle">U1 Seeed XIAO ESP32-C3 / C6</text>
+<text x="54" y="124" font-size="12" fill="#555">Pin</text><text x="160" y="124" font-size="12" fill="#555">GPIO C3</text><text x="240" y="124" font-size="12" fill="#555">GPIO C6</text>
+<rect x="760" y="100" width="250" height="456" rx="8" fill="#f7f4ee" stroke="#334" stroke-width="1.5"/>
+<text x="885.0" y="90" font-size="15" font-weight="bold" text-anchor="middle">J1 Molex 53048-1010 → PN7161 MINI</text>
+<text x="774" y="124" font-size="12" fill="#555">Pin</text><text x="830" y="124" font-size="12" fill="#555">Signal</text>
+<text x="774" y="155" font-size="14">1</text><text x="830" y="155" font-size="14" font-weight="bold">VANT</text>
+<circle cx="760" cy="150" r="3.5" fill="#b00020"/>
+<text x="54" y="155" font-size="14" font-weight="bold">VUSB</text><text x="160" y="155" font-size="14"></text><text x="240" y="155" font-size="14"></text>
+<line x1="330" y1="150" x2="760" y2="150" stroke="#b00020" stroke-width="2"/>
+<circle cx="330" cy="150" r="3.5" fill="#b00020"/>
+<text x="774" y="197" font-size="14">2</text><text x="830" y="197" font-size="14" font-weight="bold">GND</text>
+<circle cx="760" cy="192" r="3.5" fill="#111"/>
+<text x="54" y="197" font-size="14" font-weight="bold">GND</text><text x="160" y="197" font-size="14"></text><text x="240" y="197" font-size="14"></text>
+<line x1="330" y1="192" x2="760" y2="192" stroke="#111" stroke-width="2"/>
+<circle cx="330" cy="192" r="3.5" fill="#111"/>
+<text x="774" y="239" font-size="14">3</text><text x="830" y="239" font-size="14" font-weight="bold">VDD</text>
+<circle cx="760" cy="234" r="3.5" fill="#c26a00"/>
+<text x="54" y="239" font-size="14" font-weight="bold">3V3</text><text x="160" y="239" font-size="14"></text><text x="240" y="239" font-size="14"></text>
+<line x1="330" y1="234" x2="760" y2="234" stroke="#c26a00" stroke-width="2"/>
+<circle cx="330" cy="234" r="3.5" fill="#c26a00"/>
+<text x="774" y="281" font-size="14">4</text><text x="830" y="281" font-size="14" font-weight="bold">VEN</text>
+<circle cx="760" cy="276" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="281" font-size="14" font-weight="bold">D10</text><text x="160" y="281" font-size="14">10</text><text x="240" y="281" font-size="14">18</text>
+<line x1="330" y1="276" x2="760" y2="276" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="276" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="323" font-size="14">5</text><text x="830" y="323" font-size="14" font-weight="bold">IRQ</text>
+<circle cx="760" cy="318" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="323" font-size="14" font-weight="bold">D1</text><text x="160" y="323" font-size="14">3</text><text x="240" y="323" font-size="14">1</text>
+<line x1="330" y1="318" x2="760" y2="318" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="318" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="365" font-size="14">6</text><text x="830" y="365" font-size="14" font-weight="bold">SCK</text>
+<circle cx="760" cy="360" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="365" font-size="14" font-weight="bold">D2</text><text x="160" y="365" font-size="14">4</text><text x="240" y="365" font-size="14">2</text>
+<line x1="330" y1="360" x2="760" y2="360" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="360" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="407" font-size="14">7</text><text x="830" y="407" font-size="14" font-weight="bold">MISO</text>
+<circle cx="760" cy="402" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="407" font-size="14" font-weight="bold">D3</text><text x="160" y="407" font-size="14">5</text><text x="240" y="407" font-size="14">21</text>
+<line x1="330" y1="402" x2="760" y2="402" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="402" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="449" font-size="14">8</text><text x="830" y="449" font-size="14" font-weight="bold">MOSI</text>
+<circle cx="760" cy="444" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="449" font-size="14" font-weight="bold">D4</text><text x="160" y="449" font-size="14">6</text><text x="240" y="449" font-size="14">22</text>
+<line x1="330" y1="444" x2="760" y2="444" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="444" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="491" font-size="14">9</text><text x="830" y="491" font-size="14" font-weight="bold">NSS</text>
+<circle cx="760" cy="486" r="3.5" fill="#1f4fa3"/>
+<text x="54" y="491" font-size="14" font-weight="bold">D5</text><text x="160" y="491" font-size="14">7</text><text x="240" y="491" font-size="14">23</text>
+<line x1="330" y1="486" x2="760" y2="486" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="330" cy="486" r="3.5" fill="#1f4fa3"/>
+<text x="774" y="533" font-size="14">10</text><text x="830" y="533" font-size="14" font-weight="bold">DWL</text>
+<circle cx="760" cy="528" r="3.5" fill="#1f4fa3"/>
+<line x1="600" y1="528" x2="760" y2="528" stroke="#1f4fa3" stroke-width="2"/>
+<circle cx="600" cy="528" r="3" fill="#1f4fa3"/>
+<line x1="600" y1="528" x2="600" y2="536" stroke="#111" stroke-width="1.6"/>
+<rect x="593" y="536" width="14" height="26" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="600" y1="562" x2="600" y2="568" stroke="#111" stroke-width="1.6"/>
+<line x1="600" y1="568" x2="600" y2="578" stroke="#111" stroke-width="1.6"/><line x1="589" y1="578" x2="611" y2="578" stroke="#111" stroke-width="1.6"/><line x1="593" y1="582" x2="607" y2="582" stroke="#111" stroke-width="1.6"/><line x1="597" y1="586" x2="603" y2="586" stroke="#111" stroke-width="1.6"/>
+<text x="586.0" text-anchor="end" y="554" font-size="13">R1 10 kΩ (DWL pull-down)</text>
+<line x1="420" y1="150" x2="420" y2="167.0" stroke="#111" stroke-width="1.6"/><line x1="410" y1="167.0" x2="430" y2="167.0" stroke="#111" stroke-width="2.2"/><line x1="410" y1="175.0" x2="430" y2="175.0" stroke="#111" stroke-width="2.2"/><line x1="420" y1="175.0" x2="420" y2="192" stroke="#111" stroke-width="1.6"/><circle cx="420" cy="150" r="3" fill="#111"/><circle cx="420" cy="192" r="3" fill="#111"/><text x="434" y="176.0" font-size="13">C1 22 µF</text>
+<line x1="530" y1="192" x2="530" y2="209.0" stroke="#111" stroke-width="1.6"/><line x1="520" y1="209.0" x2="540" y2="209.0" stroke="#111" stroke-width="2.2"/><line x1="520" y1="217.0" x2="540" y2="217.0" stroke="#111" stroke-width="2.2"/><line x1="530" y1="217.0" x2="530" y2="234" stroke="#111" stroke-width="1.6"/><circle cx="530" cy="192" r="3" fill="#111"/><circle cx="530" cy="234" r="3" fill="#111"/><text x="544" y="218.0" font-size="13">C2 10 µF</text>
+<line x1="640" y1="192" x2="640" y2="209.0" stroke="#111" stroke-width="1.6"/><line x1="630" y1="209.0" x2="650" y2="209.0" stroke="#111" stroke-width="2.2"/><line x1="630" y1="217.0" x2="650" y2="217.0" stroke="#111" stroke-width="2.2"/><line x1="640" y1="217.0" x2="640" y2="234" stroke="#111" stroke-width="1.6"/><circle cx="640" cy="192" r="3" fill="#111"/><circle cx="640" cy="234" r="3" fill="#111"/><text x="654" y="218.0" font-size="13">C3 100 nF</text>
+<text x="40" y="626" font-size="13" fill="#333">VANT = 5 V from USB (PN7161 RF supply). VDD = 3.3 V from the XIAO regulator. DWL must be low at boot (normal mode).</text>
+<text x="40" y="646" font-size="13" fill="#333">Cable: 1.25 mm 10-pin, wire n to pin n (VANT on the module to VANT on J1). Firmware: Reader PN7161, Preset Custom, pins as above.</text>
+</svg>

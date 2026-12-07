@@ -1,0 +1,10 @@
+# generator / CAD outputs
+hardware/scripts/*.dsn
+hardware/scripts/*.ses
+hardware/scripts/placed.kicad_pcb
+hardware/scripts/drc.rpt
+enclosure/out/
+*-backups/
+fp-info-cache
+*.kicad_prl
+__pycache__/

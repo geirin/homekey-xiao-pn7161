@@ -1,0 +1,9 @@
+Ref,Qty,Value,Assembled by,LCSC/JLCPCB #,Notes
+U1,1,Seeed XIAO ESP32C3 113991054,JLCPCB (if in stock),C18212168,SMD castellated pads
+J1,1,Molex PicoBlade 53048-1010 right-angle THT,JLCPCB,C564032,Extended
+C1,1,22 uF 25 V X5R 1206,JLCPCB,C12891,VANT bulk
+C2,1,10 uF 25 V X5R 0805,JLCPCB,C15850,3V3 bulk
+C3,1,100 nF 50 V X7R 0603,JLCPCB,C14663,3V3 decoupling
+R1,1,10 k 1% 0603,JLCPCB,C25804,DWL pull-down
+Cable,1,1.25 mm 10-pin double-ended 10 cm,Owner,-,Variant that connects VANT to VANT
+Screws,4,M2 + standoffs,Owner,-,Enclosure mounting
