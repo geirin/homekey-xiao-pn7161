@@ -1,0 +1,459 @@
+diff --git a/data/src/lib/components/CertManager.svelte b/data/src/lib/components/CertManager.svelte
+index d3b7674..bf434f3 100644
+--- a/data/src/lib/components/CertManager.svelte
++++ b/data/src/lib/components/CertManager.svelte
+@@ -484,7 +484,7 @@
+ 					<p class="text-xs font-semibold text-base-content">Certificate Requirements</p>
+ 					<ul class="text-xs text-base-content/75 list-disc list-inside space-y-0.5">
+ 						<li>Must be in PEM format</li>
+-						<li>Supported keys: RSA (2048+ bits) and SECP256R1 (P-256)</li>
++						<li>Supported keys: SECP256R1 (P-256) and SECP384R1 (P-384)</li>
+ 						{#if mode === 'mqtt'}
+ 							<li><strong>CA certificate</strong> is required for verifying the MQTT broker's identity</li>
+ 							<li><strong>Client certificate + key</strong> are only needed for mutual TLS (mTLS) authentication</li>
+diff --git a/data/src/lib/components/HKInfo.svelte b/data/src/lib/components/HKInfo.svelte
+index 02fd6fa..f5d5375 100644
+--- a/data/src/lib/components/HKInfo.svelte
++++ b/data/src/lib/components/HKInfo.svelte
+@@ -158,10 +158,6 @@
+               <span class="text-sm font-medium">{systemInfo?.wifi_rssi || "N/A"} ({wifi_signal})</span>
+             </div>
+           {/if}
+-          <div class="flex items-center justify-between py-2 px-3 bg-base-100 rounded-lg">
+-            <span class="text-sm text-base-content/70">Ethernet enabled</span>
+-            <span class="text-sm font-medium">{systemInfo?.eth_enabled ? "Yes" : "No"}</span>
+-          </div>
+           <div class="flex items-center justify-between py-2 px-3 bg-base-100 rounded-lg">
+             <span class="text-sm text-base-content/70">NFC Module</span>
+             <span class="text-sm font-medium">{systemInfo?.nfc_connected ? "Connected" : "Disconnected"}</span>
+diff --git a/data/src/lib/components/HardwareConfig.svelte b/data/src/lib/components/HardwareConfig.svelte
+index 5072110..d00c7e3 100644
+--- a/data/src/lib/components/HardwareConfig.svelte
++++ b/data/src/lib/components/HardwareConfig.svelte
+@@ -120,9 +120,7 @@
+ 				class="select select-sm select-bordered w-full"
+ 				disabled={loading}
+ 			>
+-				<option value={0}>PN532</option>
+ 				<option value={1}>PN7161</option>
+-				<option value={2}>ST25R3916 (I2C)</option>
+ 			</select>
+ 		</div>
+ 		<div class="form-control mb-2">
+@@ -244,239 +242,4 @@
+       />
+     </div>
+ 	</div>
+-
+-	<!-- Ethernet Configuration -->
+-	<div class="py-2 px-3 bg-base-100 rounded-lg">
+-		<p class="text-sm font-medium mb-2">Ethernet Configuration</p>
+-
+-		<div class="flex items-center justify-between mb-3">
+-			<div>
+-				<p class="text-sm font-medium">Enable Ethernet</p>
+-				<p class="text-xs text-base-content/60">Use wired Ethernet instead of WiFi</p>
+-			</div>
+-			<input
+-				type="checkbox"
+-				bind:checked={ethernetEnabled}
+-				class="toggle toggle-primary toggle-sm"
+-				disabled={loading}
+-			/>
+-		</div>
+-
+-		{#if ethernetEnabled}
+-			<div class="form-control">
+-				<label class="label" for="ethPreset">
+-					<span class="label-text text-xs">Board Preset</span>
+-				</label>
+-				<select
+-					id="ethPreset"
+-					bind:value={ethActivePreset}
+-					class="select select-sm select-bordered w-full"
+-					disabled={loading}
+-				>
+-					{#if ethConfig?.boardPresets}
+-						{#each ethConfig.boardPresets as preset, i}
+-							<option value={i}>{preset.name}</option>
+-						{/each}
+-					{/if}
+-					<option value={255}>Custom</option>
+-				</select>
+-			</div>
+-
+-			<div class="form-control">
+-				<label class="label" for="ethPhyType">
+-					<span class="label-text text-xs">PHY Type</span>
+-				</label>
+-				<select
+-					id="ethPhyType"
+-					bind:value={ethPhyType}
+-					disabled={ethActivePreset !== 255 || loading}
+-					class="select select-sm select-bordered w-full"
+-				>
+-					{#if ethConfig?.supportedChips}
+-						{#each ethConfig.supportedChips as chip}
+-							<option value={chip.phy_type}>{chip.name}</option>
+-						{/each}
+-					{/if}
+-				</select>
+-			</div>
+-
+-			{#if currentEthChip()?.emac}
+-				<div class="py-2 px-3 bg-base-100 rounded-lg">
+-					<p class="text-sm font-medium mb-2">RMII Configuration</p>
+-					<div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+-						<div class="form-control">
+-							<label class="label" for="ethPhyAddr">
+-								<span class="label-text text-xs">PHY Address</span>
+-							</label>
+-							<input
+-								id="ethPhyAddr"
+-								type="number"
+-								bind:value={ethRmiiConfig[0]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethPinMdc">
+-								<span class="label-text text-xs">Pin MDC</span>
+-							</label>
+-							<input
+-								id="ethPinMdc"
+-								type="number"
+-								bind:value={ethRmiiConfig[1]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethPinMdio">
+-								<span class="label-text text-xs">Pin MDIO</span>
+-							</label>
+-							<input
+-								id="ethPinMdio"
+-								type="number"
+-								bind:value={ethRmiiConfig[2]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethPinPower">
+-								<span class="label-text text-xs">Pin Power</span>
+-							</label>
+-							<input
+-								id="ethPinPower"
+-								type="number"
+-								bind:value={ethRmiiConfig[3]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethRmiiClock">
+-								<span class="label-text text-xs">RMII Clock</span>
+-							</label>
+-							<select
+-								id="ethRmiiClock"
+-								bind:value={ethRmiiConfig[4]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="select select-sm select-bordered w-full"
+-							>
+-								<option value={0}>GPIO0_IN</option>
+-								<option value={1}>GPIO0_OUT</option>
+-								<option value={2}>GPIO16_OUT</option>
+-								<option value={3}>GPIO17_OUT</option>
+-							</select>
+-						</div>
+-					</div>
+-				</div>
+-			{:else}
+-				<div class="py-2 px-3 bg-base-100 rounded-lg">
+-					<p class="text-sm font-medium mb-2">SPI Configuration</p>
+-					<div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+-						<div class="form-control">
+-							<label class="label" for="ethSpiBus">
+-								<span class="label-text text-xs">SPI Bus</span>
+-							</label>
+-							<select
+-								id="ethSpiBus"
+-								bind:value={ethSpiBus}
+-								disabled={ethActivePreset !== 255 || loading || ethConfig?.numSpiBuses === 1}
+-								class="select select-sm select-bordered w-full"
+-							>
+-								<option value={1}>SPI2</option>
+-								{#if ethConfig?.numSpiBuses === 2}
+-									<option value={2}>SPI3</option>
+-								{/if}
+-							</select>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethSpiFreq">
+-								<span class="label-text text-xs">Freq (MHz)</span>
+-							</label>
+-							<input
+-								id="ethSpiFreq"
+-								type="number"
+-								bind:value={ethSpiConfig[0]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethCsPin">
+-								<span class="label-text text-xs">CS Pin</span>
+-							</label>
+-							<input
+-								id="ethCsPin"
+-								type="number"
+-								bind:value={ethSpiConfig[1]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethIrqPin">
+-								<span class="label-text text-xs">IRQ Pin</span>
+-							</label>
+-							<input
+-								id="ethIrqPin"
+-								type="number"
+-								bind:value={ethSpiConfig[2]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethRstPin">
+-								<span class="label-text text-xs">RST Pin</span>
+-							</label>
+-							<input
+-								id="ethRstPin"
+-								type="number"
+-								bind:value={ethSpiConfig[3]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethSckPin">
+-								<span class="label-text text-xs">SCK Pin</span>
+-							</label>
+-							<input
+-								id="ethSckPin"
+-								type="number"
+-								bind:value={ethSpiConfig[4]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethMisoPin">
+-								<span class="label-text text-xs">MISO Pin</span>
+-							</label>
+-							<input
+-								id="ethMisoPin"
+-								type="number"
+-								bind:value={ethSpiConfig[5]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-						<div class="form-control">
+-							<label class="label" for="ethMosiPin">
+-								<span class="label-text text-xs">MOSI Pin</span>
+-							</label>
+-							<input
+-								id="ethMosiPin"
+-								type="number"
+-								bind:value={ethSpiConfig[6]}
+-								disabled={ethActivePreset !== 255 || loading}
+-								class="input input-sm input-bordered w-full"
+-							/>
+-						</div>
+-					</div>
+-				</div>
+-			{/if}
+-		{/if}
+-	</div>
+ </div>
+diff --git a/main/CMakeLists.txt b/main/CMakeLists.txt
+index eb63050..97ad7a1 100644
+--- a/main/CMakeLists.txt
++++ b/main/CMakeLists.txt
+@@ -1,10 +1,10 @@
+ idf_component_register(SRCS "main.cpp" "app_events.cpp" "app_event_loop.cpp" "ConfigManager.cpp" "ReaderDataManager.cpp"
+                     "HardwareManager.cpp" "HomeKitLock.cpp" "LockManager.cpp"
+-                    "MqttManager.cpp" "HKServices.cpp" "NfcManager.cpp" "Pn532Reader.cpp" "Pn7160Reader.cpp" "St25r3916Reader.cpp" "WebServerManager.cpp" "WebSocketLogSinker.cpp"
+-                    "ConsoleLogSinker.cpp" "GPIOAllocator.cpp" "EthernetDriver.cpp" "KeypadManager.cpp" "AccessCodeManager.cpp"
++                    "MqttManager.cpp" "HKServices.cpp" "NfcManager.cpp" "Pn7160Reader.cpp" "WebServerManager.cpp" "WebSocketLogSinker.cpp"
++                    "ConsoleLogSinker.cpp" "GPIOAllocator.cpp" "KeypadManager.cpp" "AccessCodeManager.cpp"
+                     "NvsSecEarlyInit.cpp" "AutomationEngine.cpp"
+                     INCLUDE_DIRS "include"
+-                    PRIV_REQUIRES HomeSpan pn532_hal pn7160 DigitalDoorKey esp_https_server mqtt libsodium
++                    PRIV_REQUIRES HomeSpan pn7160 DigitalDoorKey esp_https_server mqtt libsodium
+                     msgpack-c json loggable loggable_espidf esp_wifi dns_server esp_driver_gpio nvs_sec_provider)
+ 
+ if(CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC)
+diff --git a/main/ConfigManager.cpp b/main/ConfigManager.cpp
+index 9557da6..77c0740 100644
+--- a/main/ConfigManager.cpp
++++ b/main/ConfigManager.cpp
+@@ -1776,6 +1776,10 @@ bool ConfigManager::validateCertificateWithMbedTLS(const std::string& certConten
+     if (mbedtls_pk_get_type(&cert.get()->pk) == MBEDTLS_PK_NONE) {
+         ESP_LOGE(TAG, "Certificate missing public key");
+         isValid = false;
++    } else if (!mbedtls_pk_can_do(&cert.get()->pk, MBEDTLS_PK_ECDSA)) {
++        ESP_LOGE(TAG, "Unsupported certificate key type: %s (this build supports EC P-256/P-384 only)",
++                 mbedtls_pk_get_name(&cert.get()->pk));
++        isValid = false;
+     }
+ 
+     if (certType == espConfig::CertType::MQTT_CA || certType == espConfig::CertType::HTTPS_CA_CERT) {
+@@ -1815,18 +1819,12 @@ bool ConfigManager::validatePrivateKeyContent(const std::string& keyContent) {
+     }
+ 
+     mbedtls_pk_type_t key_type = mbedtls_pk_get_type(pk.get());
+-    if (key_type != MBEDTLS_PK_RSA && key_type != MBEDTLS_PK_ECKEY) {
+-        ESP_LOGE(TAG, "Unsupported private key type: %d", key_type);
++    if (key_type != MBEDTLS_PK_ECKEY) {
++        ESP_LOGE(TAG, "Unsupported private key type: %s (this build supports EC P-256/P-384 only)",
++                 mbedtls_pk_get_name(pk.get()));
+         return false;
+     }
+ 
+-    if (key_type == MBEDTLS_PK_RSA) {
+-        size_t key_bits = mbedtls_pk_get_bitlen(pk.get());
+-        if (key_bits < 2048) {
+-            ESP_LOGW(TAG, "RSA key size is only %zu bits, recommended minimum is 2048 bits", key_bits);
+-        }
+-    }
+-
+     if (key_type == MBEDTLS_PK_ECKEY) {
+         const mbedtls_ecp_keypair* ec_key = mbedtls_pk_ec(*pk.get());
+         if(!ec_key) {
+diff --git a/main/HomeKitLock.cpp b/main/HomeKitLock.cpp
+index 8189821..184094a 100644
+--- a/main/HomeKitLock.cpp
++++ b/main/HomeKitLock.cpp
+@@ -1,5 +1,4 @@
+ #include "HardwareManager.hpp"
+-#include "EthernetDriver.hpp"
+ #include "fmt/ranges.h"
+ #include "config.hpp"
+ #include "esp_log.h"
+@@ -137,8 +136,7 @@ void HomeKitLock::initKeypad() {
+  * observable behaviours.
+  */
+ void HomeKitLock::initializeETH() {
+-  const auto& miscConfig = m_configManager.getConfig<espConfig::misc_config_t>();
+-  EthernetDriver::start(miscConfig);
++  // Custom build: Ethernet support removed.
+ }
+ /**
+  * @brief Initialize HomeSpan, expose lock-related accessories/services, and register runtime callbacks.
+diff --git a/main/NfcManager.cpp b/main/NfcManager.cpp
+index d7a6853..e210680 100644
+--- a/main/NfcManager.cpp
++++ b/main/NfcManager.cpp
+@@ -12,9 +12,7 @@
+ #include "eventStructs.hpp"
+ #include "fmt/ranges.h"
+ #include "freertos/idf_additions.h"
+-#include "Pn532Reader.hpp"
+ #include "Pn7160Reader.hpp"
+-#include "St25r3916Reader.hpp"
+ #include "hal/gpio_types.h"
+ #include "utils.hpp"
+ 
+@@ -168,29 +166,16 @@ bool NfcManager::begin() {
+     } else if(readerGid.size() == 0) {
+         std::fill(m_ecpData.begin(), m_ecpData.end(), 0);
+     }
+-    if (m_nfcReaderType == 0) {
+-        m_reader = std::make_unique<Pn532Reader>(nfcGpioPins, m_ecpData);
+-        ESP_LOGI(TAG, "Using PN532 reader");
+-    } else if (m_nfcReaderType == 1) {
++    // Custom build: PN7161 (SPI) is the only supported reader.
++    if (m_nfcReaderType == 1) {
+     	 if (m_nfcIrqPin == 255 || m_nfcVenPin == 255) {
+ 				 ESP_LOGE(TAG, "PN7160 selected but IRQ/VEN pins are unset");
+ 				 return false;
+ 			 }
+ 			m_reader = std::make_unique<Pn7160Reader>(nfcGpioPins, m_nfcIrqPin, m_nfcVenPin, m_ecpData);
+ 			ESP_LOGI(TAG, "Using PN7160 reader");
+-    } else if (m_nfcReaderType == 2) {
+-        // I2C: nfcGpioPins[0] = SDA, [1] = SCL. Entries [2]/[3] are unused.
+-        // Checked here for the same reason the PN7160 branch checks IRQ/VEN:
+-        // otherwise an unconfigured device reaches i2c_new_master_bus() with
+-        // sda_io_num = 255 and reports only a generic driver argument error.
+-        if (nfcGpioPins[0] == 255 || nfcGpioPins[1] == 255) {
+-            ESP_LOGE(TAG, "ST25R3916 selected but SDA/SCL pins are unset");
+-            return false;
+-        }
+-        m_reader = std::make_unique<St25r3916Reader>(nfcGpioPins, m_ecpData);
+-        ESP_LOGI(TAG, "Using ST25R3916 reader (I2C)");
+     } else {
+-    	ESP_LOGE(TAG, "Unsupported NFC reader type: %u", m_nfcReaderType);
++        ESP_LOGE(TAG, "Unsupported NFC reader type: %u (this build supports PN7161 only)", m_nfcReaderType);
+     	return false;
+     }
+     ESP_LOGI(TAG, "Auth precompute %s.", m_hkAuthPrecomputeEnabled ? "enabled" : "disabled");
+diff --git a/main/WebServerManager.cpp b/main/WebServerManager.cpp
+index ce14017..35cd825 100644
+--- a/main/WebServerManager.cpp
++++ b/main/WebServerManager.cpp
+@@ -8,7 +8,6 @@
+ #include "esp_system.h"
+ #include "app_event_loop.hpp"
+ #include "app_events.hpp"
+-#include "EthernetDriver.hpp"
+ #include "fmt/ranges.h"
+ #include "WebServerManager.hpp"
+ #include "ConfigManager.hpp"
+@@ -1624,7 +1623,8 @@ void WebServerManager::captivePortalEthSaveTask(void *pvParameters) {
+ 
+   const auto miscConfig =
+       params->instance->m_configManager.getConfig<espConfig::misc_config_t>();
+-  const bool driverStarted = EthernetDriver::start(miscConfig);
++  (void)miscConfig;
++  const bool driverStarted = false; // Custom build: Ethernet support removed
+ 
+   bool gotIp = false;
+   std::string ipAddr = "0.0.0.0";
+diff --git a/main/include/defaults.h b/main/include/defaults.h
+index 3d0b911..f9485f4 100644
+--- a/main/include/defaults.h
++++ b/main/include/defaults.h
+@@ -60,7 +60,7 @@
+ #define HK_AUTH_PRECOMPUTE_ENABLED true // Enable HomeKey auth precompute cache
+ #endif
+ #define NFC_FAST_POLLING_ENABLED false // Poll the PN532 more aggressively for faster tag detection
+-#define NFC_READER_TYPE 0 // 0 = PN532, 1 = PN7160
++#define NFC_READER_TYPE 1 // 1 = PN7160/PN7161 (only reader in this build)
+ #define NFC_IRQ_PIN 255 // PN7160 IRQ pin (255 = unset)
+ #define NFC_VEN_PIN 255 // PN7160 VEN pin (255 = unset)
+ #define HS_STATUS_LED 255 // HomeSpan Status LED GPIO pin
+diff --git a/sdkconfig.defaults b/sdkconfig.defaults
+index 6c575fa..d771488 100644
+--- a/sdkconfig.defaults
++++ b/sdkconfig.defaults
+@@ -68,9 +68,14 @@ CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=n
+ CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
+ CONFIG_MBEDTLS_PSK_MODES=y
+ CONFIG_MBEDTLS_KEY_EXCHANGE_PSK=y
++# Custom build: ECDSA certificates only, no RSA key exchange
++CONFIG_MBEDTLS_KEY_EXCHANGE_RSA=n
++CONFIG_MBEDTLS_KEY_EXCHANGE_DHE_RSA=n
++CONFIG_MBEDTLS_KEY_EXCHANGE_ECDHE_RSA=n
++CONFIG_MBEDTLS_KEY_EXCHANGE_ECDH_RSA=n
+ CONFIG_MBEDTLS_ECP_DP_SECP192R1_ENABLED=n
+ CONFIG_MBEDTLS_ECP_DP_SECP224R1_ENABLED=n
+-CONFIG_MBEDTLS_ECP_DP_SECP384R1_ENABLED=n
++CONFIG_MBEDTLS_ECP_DP_SECP384R1_ENABLED=y
+ CONFIG_MBEDTLS_ECP_DP_SECP521R1_ENABLED=n
+ CONFIG_MBEDTLS_ECP_DP_SECP192K1_ENABLED=n
+ CONFIG_MBEDTLS_ECP_DP_SECP224K1_ENABLED=n
