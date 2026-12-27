@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f4fa3"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a3fb0"/></marker>
+</defs>
+<rect width="1600" height="1170" fill="#ffffff"/>
+<text x="40" y="44" font-size="24" font-weight="bold" fill="#111">HomeKey tap to door unlock – flow, transport security and secrets</text>
+<text x="40" y="70" font-size="14" fill="#555">Blue: unlock path. Purple: Apple Home (key provisioning and state). Grey dashed: lock state back to Apple Home. Yellow boxes: secrets stored on that device.</text>
+<line x1="322" y1="100" x2="322" y2="380" stroke="#7aa7c7" stroke-width="5" opacity="0.6"/>
+<text x="322" y="400" font-size="12" fill="#4a7fa3" text-anchor="middle">window</text>
+<text x="308" y="114" font-size="12" fill="#4a7fa3" text-anchor="end">outside</text>
+<text x="336" y="114" font-size="12" fill="#4a7fa3" text-anchor="start">inside</text>
+<rect x="40" y="130" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="56" y="160" font-size="17" font-weight="bold" fill="#111">Apple Watch / iPhone</text>
+<text x="56" y="182" font-size="13" fill="#444">Home Key in Wallet, Express mode</text>
+<text x="56" y="206" font-size="13" fill="#222">Answers the reader without unlock</text>
+<text x="56" y="224" font-size="13" fill="#222">(Watch: only when on the wrist)</text>
+<rect x="50" y="278" width="240" height="70" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="60" y="298" font-size="12.5" fill="#5a4500">Endpoint private key (P-256)</text>
+<text x="60" y="316" font-size="12.5" fill="#5a4500">in the Secure Element;</text>
+<text x="60" y="334" font-size="12.5" fill="#5a4500">never leaves the device</text>
+<rect x="470" y="130" width="260" height="230" rx="10" fill="#f4f4f4" stroke="#334" stroke-width="1.5"/>
+<text x="486" y="160" font-size="17" font-weight="bold" fill="#111">PN7161 MINI</text>
+<text x="486" y="182" font-size="13" fill="#444">NFC front end (radio only)</text>
+<text x="486" y="206" font-size="13" fill="#222">Polls with the ECP frame</text>
+<text x="486" y="224" font-size="13" fill="#222">so the phone shows the Home Key</text>
+<rect x="480" y="296" width="240" height="52" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="490" y="316" font-size="12.5" fill="#5a4500">None. The ECP frame only carries</text>
+<text x="490" y="334" font-size="12.5" fill="#5a4500">the public reader group ID</text>
+<rect x="900" y="130" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="916" y="160" font-size="17" font-weight="bold" fill="#111">ESP32 · HomeKey-ESP32</text>
+<text x="916" y="182" font-size="13" fill="#444">Verifies the Home Key, decides</text>
+<text x="916" y="206" font-size="13" fill="#222">Publishes homekey/auth on success</text>
+<text x="916" y="224" font-size="13" fill="#222">Also a HomeKit lock accessory</text>
+<rect x="910" y="260" width="240" height="88" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="920" y="280" font-size="12.5" fill="#5a4500">Reader private key (P-256)</text>
+<text x="920" y="298" font-size="12.5" fill="#5a4500">HomeKit pairing keys (Ed25519)</text>
+<text x="920" y="316" font-size="12.5" fill="#5a4500">Wi-Fi PSK, MQTT password</text>
+<text x="920" y="334" font-size="12.5" fill="#5a4500">NVS, not encrypted in std build</text>
+<rect x="1330" y="130" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="1346" y="160" font-size="17" font-weight="bold" fill="#111">Mosquitto (HA add-on)</text>
+<text x="1346" y="182" font-size="13" fill="#444">MQTT broker, TLS on 8883</text>
+<text x="1346" y="206" font-size="13" fill="#222">ACL: reader may only use</text>
+<text x="1346" y="224" font-size="13" fill="#222">its own topics</text>
+<rect x="1340" y="296" width="240" height="52" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="1350" y="316" font-size="12.5" fill="#5a4500">Server private key (P-384)</text>
+<text x="1350" y="334" font-size="12.5" fill="#5a4500">Login password hashes</text>
+<rect x="1330" y="600" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="1346" y="630" font-size="17" font-weight="bold" fill="#111">Home Assistant</text>
+<text x="1346" y="652" font-size="13" fill="#444">Automation</text>
+<text x="1346" y="676" font-size="13" fill="#222">homekey/auth with homekey == true</text>
+<text x="1346" y="694" font-size="13" fill="#222">→ lock.unlock (door lock)</text>
+<text x="1346" y="712" font-size="13" fill="#222">Lock state → set_state (MQTT)</text>
+<rect x="1340" y="766" width="240" height="52" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="1350" y="786" font-size="12.5" fill="#5a4500">Matter fabric credentials</text>
+<text x="1350" y="804" font-size="12.5" fill="#5a4500">(Matter Server), user tokens</text>
+<rect x="900" y="600" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="916" y="630" font-size="17" font-weight="bold" fill="#111">Matter Server + Thread BR</text>
+<text x="916" y="652" font-size="13" fill="#444">Matter over Thread</text>
+<text x="916" y="676" font-size="13" fill="#222">Sends the unlock command</text>
+<text x="916" y="694" font-size="13" fill="#222">to the lock over Thread</text>
+<rect x="910" y="766" width="240" height="52" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="920" y="786" font-size="12.5" fill="#5a4500">Thread network key (dataset)</text>
+<text x="920" y="804" font-size="12.5" fill="#5a4500">Matter operational key</text>
+<rect x="470" y="600" width="260" height="230" rx="10" fill="#eef3fb" stroke="#334" stroke-width="1.5"/>
+<text x="486" y="630" font-size="17" font-weight="bold" fill="#111">Door lock</text>
+<text x="486" y="652" font-size="13" fill="#444">Matter over Thread</text>
+<text x="486" y="676" font-size="13" fill="#222">Runs the motor</text>
+<text x="486" y="694" font-size="13" fill="#222">Reports locked / unlocked</text>
+<rect x="480" y="766" width="240" height="52" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="490" y="786" font-size="12.5" fill="#5a4500">Matter operational key</text>
+<text x="490" y="804" font-size="12.5" fill="#5a4500">Thread network key</text>
+<rect x="40" y="600" width="260" height="230" rx="10" fill="#f6effb" stroke="#334" stroke-width="1.5"/>
+<text x="56" y="630" font-size="17" font-weight="bold" fill="#111">Apple Home</text>
+<text x="56" y="652" font-size="13" fill="#444">Home hub + iCloud</text>
+<text x="56" y="676" font-size="13" fill="#222">Issues Home Keys per member</text>
+<text x="56" y="694" font-size="13" fill="#222">Provisions the reader</text>
+<rect x="50" y="748" width="240" height="70" rx="6" fill="#fff4c2" stroke="#d4a900" stroke-width="1"/>
+<text x="60" y="768" font-size="12.5" fill="#5a4500">Issuer keys per Home member</text>
+<text x="60" y="786" font-size="12.5" fill="#5a4500">(iCloud Keychain)</text>
+<text x="60" y="804" font-size="12.5" fill="#5a4500">HomeKit controller keys</text>
+<polyline points="300,245.0 466,245.0" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="399.0" y="171.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">NFC · HomeKey</text>
+<text x="399.0" y="187.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">ECDH + ECDSA</text>
+<text x="399.0" y="203.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">P-256, new keys</text>
+<text x="399.0" y="219.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">every tap</text>
+<text x="399.0" y="273.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">≈ 50–100 ms</text>
+<text x="399.0" y="289.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">(measured)</text>
+<polyline points="730,245.0 896,245.0" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="815.0" y="203.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">SPI on board</text>
+<text x="815.0" y="219.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">no secrets</text>
+<polyline points="1160,245.0 1326,245.0" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="1245.0" y="171.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">MQTT · TLS 1.2</text>
+<text x="1245.0" y="187.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">ECDSA, own CA</text>
+<text x="1245.0" y="203.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">P-384, hostname</text>
+<text x="1245.0" y="219.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">checked</text>
+<text x="1245.0" y="273.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">user/pw + ACL</text>
+<polyline points="1545,360 1545,596" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="1535" y="484.0" font-size="12.5" fill="#1f4fa3" text-anchor="end">local</text>
+<text x="1535" y="500.0" font-size="12.5" fill="#1f4fa3" text-anchor="end">(add-on)</text>
+<polyline points="1330,715.0 1164,715.0" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="1245.0" y="673.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">Matter Server</text>
+<text x="1245.0" y="689.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">API (local)</text>
+<polyline points="900,715.0 734,715.0" fill="none" stroke="#1f4fa3" stroke-width="2.4" marker-end="url(#ah)"/>
+<text x="815.0" y="641.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">Matter CASE</text>
+<text x="815.0" y="657.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">AES-CCM</text>
+<text x="815.0" y="673.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">over Thread</text>
+<text x="815.0" y="689.0" font-size="12.5" fill="#1f4fa3" text-anchor="middle">(network key)</text>
+<polyline points="1380,600 1380,430 1100,430 1100,364" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="7,6" marker-end="url(#ag)"/>
+<text x="1240.0" y="450" font-size="12.5" fill="#555" text-anchor="middle">Lock state → MQTT set_state</text>
+<text x="1240.0" y="466" font-size="12.5" fill="#555" text-anchor="middle">→ Apple Home shows real state</text>
+<polyline points="240,600 240,500 970,500 970,364" fill="none" stroke="#7a3fb0" stroke-width="2" marker-end="url(#ap)"/>
+<text x="625.0" y="490" font-size="12.5" fill="#7a3fb0" text-anchor="middle">HomeKit (HAP) over Wi-Fi: SRP pairing, Ed25519 + ChaCha20-Poly1305</text>
+<text x="625.0" y="522" font-size="12.5" fill="#7a3fb0" text-anchor="middle">reader key + issuer keys provisioned to the ESP, lock state</text>
+<polyline points="110,600 110,364" fill="none" stroke="#7a3fb0" stroke-width="2" marker-end="url(#ap)"/>
+<text x="120" y="440.0" font-size="12.5" fill="#7a3fb0" text-anchor="start">Home Key</text>
+<text x="120" y="456.0" font-size="12.5" fill="#7a3fb0" text-anchor="start">provisioned</text>
+<text x="120" y="472.0" font-size="12.5" fill="#7a3fb0" text-anchor="start">via iCloud</text>
+<text x="40" y="880" font-size="13.5" fill="#333">Not on the network: the private key of the own CA that signs the Mosquitto server certificate should be kept offline.</text>
+<text x="40" y="902" font-size="13.5" fill="#333">Trust point: the unlock decision is made in the ESP32 after HomeKey verification. From there, integrity relies on MQTT TLS + ACL and on Home Assistant.</text>
+<text x="40" y="924" font-size="13.5" fill="#333">Physical access to the ESP32 (indoors) could expose its NVS secrets; flash encryption (enc. firmware variant) would close that gap.</text>
+<circle cx="399.0" cy="245.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="399.0" y="250.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="815.0" cy="245.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="815.0" y="250.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="1245.0" cy="245.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="1245.0" y="250.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="1545" cy="440.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="1545" y="445.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="1245.0" cy="715.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="1245.0" y="720.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<circle cx="815.0" cy="715.0" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="815.0" y="720.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<circle cx="1380" cy="535.0" r="14" fill="#6b6b6b" stroke="#fff" stroke-width="2"/>
+<text x="1380" y="540.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<circle cx="110" cy="520.0" r="14" fill="#7a3fb0" stroke="#fff" stroke-width="2"/>
+<text x="110" y="525.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">A</text>
+<circle cx="240" cy="550.0" r="14" fill="#7a3fb0" stroke="#fff" stroke-width="2"/>
+<text x="240" y="555.0" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">B</text>
+<text x="40" y="976" font-size="15" font-weight="bold" fill="#111">Steps (1–7 on every tap, A–B once during setup)</text>
+<circle cx="54" cy="1001" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="54" y="1006" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="78" y="1006" font-size="13.5" fill="#222">Tap: the reader polls with ECP; the watch/phone authenticates with its Home Key (Express mode).</text>
+<circle cx="54" cy="1031" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="54" y="1036" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="78" y="1036" font-size="13.5" fill="#222">The PN7161 passes the NFC frames to the ESP32 over SPI.</text>
+<circle cx="54" cy="1061" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="54" y="1066" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="78" y="1066" font-size="13.5" fill="#222">The ESP32 verifies the Home Key and publishes homekey/auth over MQTT/TLS.</text>
+<circle cx="54" cy="1091" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="54" y="1096" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="78" y="1096" font-size="13.5" fill="#222">Mosquitto delivers the message to Home Assistant.</text>
+<circle cx="54" cy="1121" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="54" y="1126" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="78" y="1126" font-size="13.5" fill="#222">The automation calls lock.unlock; Home Assistant passes it to the Matter Server.</text>
+<circle cx="834" cy="1001" r="14" fill="#1f4fa3" stroke="#fff" stroke-width="2"/>
+<text x="834" y="1006" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="858" y="1006" font-size="13.5" fill="#222">The Matter Server sends the command over Thread; the door lock unlocks.</text>
+<circle cx="834" cy="1031" r="14" fill="#6b6b6b" stroke="#fff" stroke-width="2"/>
+<text x="834" y="1036" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="858" y="1036" font-size="13.5" fill="#222">The new lock state goes back via MQTT to the ESP32, which updates Apple Home.</text>
+<circle cx="834" cy="1061" r="14" fill="#7a3fb0" stroke="#fff" stroke-width="2"/>
+<text x="834" y="1066" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">A</text>
+<text x="858" y="1066" font-size="13.5" fill="#222">One-time: Apple Home issues a Home Key to each member&#x27;s devices via iCloud.</text>
+<circle cx="834" cy="1091" r="14" fill="#7a3fb0" stroke="#fff" stroke-width="2"/>
+<text x="834" y="1096" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">B</text>
+<text x="858" y="1096" font-size="13.5" fill="#222">One-time: the ESP32 is paired in Apple Home, which provisions the reader and issuer keys.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MWI0ZDAzZS01MGNmLTQ5YzQtOWQwOC1jMzVmZDhiYjQyMWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJbJkHTRdQwyrA8hdD9Xw88AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MTI4YjBkMS0xZDI3LTQyMWQtYWRkZC0zZjU2MGFlNmYzOTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOUAsGvKLohIlFMMEl0aRUwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVCnhPfJaWSYnru79/4DZobrp0m6G9M5JiTaBp0NeXZmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaE9zbNJA1+KpccnvITsLOcoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICg71+vnYTK5xLfk8iwqY5Zhsn/mlL0tE/ZMUhimkh/gZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUGHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYxYjRkMDNlLTUwY2YtNDljNC05ZDA4LWMzNWZkOGJiNDIxZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZmMjYwYjZjLWE5NDctNGRhOS1hNGMzLTdmNmI0ZWYyM2VhYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBUKeE98lpZJieu7v3/gNmhuunSbob0zkmJNoGnQ15dmaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggiAToPbgIZIksIskP/b/wjbQiO+e9mpcu80UNj7033r2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggBXLJuMt2h3vYEos7DPMK4qIwXK1CDRad5pRixABmrSt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKj/jvcSpblHwOzYaGYcNIOJFxxqbkgFdcYSitKVYqcQnbDM92p3d559PHI5pkPYkYSMs+57zv3T328s+H/E3is=</c2pa:manifest></metadata></svg>

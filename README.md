@@ -19,6 +19,18 @@ ELECHOUSE PN7161 MINI (SPI) NFC module with native ECP (Express mode).
 | [rev E](hardware/rev-E) | XIAO ESP32-C3 (external Wi-Fi FPC antenna) | Built and in daily use |
 | [rev F](hardware/rev-F) | XIAO ESP32-C6 (onboard antenna, Thread radio) | Not built yet. Same copper as rev E; C6 pin configuration verified in the firmware |
 
+## How it works
+
+From the tap to the door lock, with transport security and the secrets each device holds
+(HomeKey-ESP32 firmware, MQTT over TLS to Home Assistant, door lock over Matter/Thread):
+
+![HomeKey flow](docs/homekey-flow.png)
+
+The firmware is HomeKey-ESP32 with a small patch for this board: see
+[firmware/homekey-esp32](firmware/homekey-esp32). An ESPHome-based alternative for the same
+board (HomeKey on the PN7161 through [HAP-ESPHome](https://github.com/geirin/HAP-ESPHome/tree/pn7161),
+no MQTT) is being tested.
+
 ## What you need
 
 | Item | Notes |
@@ -63,7 +75,9 @@ hardware/
   rev-F/      KiCad PCB, JLCPCB gerbers/BOM/CPL, BOM, preview   (XIAO ESP32-C6)
   scripts/    KiCad 7 pcbnew scripts that generated rev E
 enclosure/    STEP/STL for the window enclosure + parametric CadQuery model
-docs/         Connection diagram, photos
+firmware/
+  homekey-esp32/  Patch for HomeKey-ESP32 used on this board, build steps
+docs/         Connection diagram, flow diagram, photos
 ```
 
 The board was generated with KiCad 7 scripting and has no schematic file; the
