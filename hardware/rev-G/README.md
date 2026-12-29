@@ -20,8 +20,11 @@ DRC: no errors, no unconnected pads (only the warnings rev F also has).
 ## Status
 
 Not built. **Check before ordering:**
-- Which end of the module's connector is pin 1, and which cable variant (same side or reverse)
-  then connects VANT to VANT. The datasheet gives the pin order but not the orientation.
+- The cable variant: it must connect pin 1 to pin 1 (DWL to DWL, VANT to VANT). The module's
+  silkscreen confirms the order next to its connector, DWL at one end and VANT at the other
+  (DWL, SDA, SCL, IRQ, VEN, VDD, GND, VANT), the same as J1. Check with a multimeter.
+- The chip marking: the module board ("PN7160/1 MODULE V2") is shared by the PN7160 and the
+  PN7161; only the PN7161 has ECP (Express mode).
 - A JLCPCB part number for J1 (Molex 53048-0810); not filled in yet.
 - The XIAO pins: SDA D1 (GPIO1), SCL D2 (GPIO2), IRQ D3 (GPIO21), VEN D10 (GPIO18). None are
   ESP32-C6 strapping pins (4, 5, 8, 9, 15) or USB pins (12, 13).

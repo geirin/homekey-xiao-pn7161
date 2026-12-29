@@ -21,7 +21,7 @@ Runs either [HAP-ESPHome with PN7161 support](https://github.com/geirin/HAP-ESPH
 |---|---|---|
 | [rev E](hardware/rev-E) | XIAO ESP32-C3 (external Wi-Fi FPC antenna) | Built and in daily use (HAP-ESPHome) |
 | [rev F](hardware/rev-F) | XIAO ESP32-C6 (onboard antenna, Thread radio) | Not built yet. Same copper as rev E; C6 pin configuration verified in the firmware |
-| [rev G](hardware/rev-G) | XIAO ESP32-C6, for the PN7161 **I2C** module (antenna on the module) | Draft, not built. Module connector orientation still to be checked |
+| [rev G](hardware/rev-G) | XIAO ESP32-C6, for the PN7161 **I2C** module (antenna on the module) | Draft, not built. Pin order confirmed from the module's silkscreen |
 
 ## Firmware
 
