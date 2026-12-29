@@ -13,3 +13,5 @@ python3 finish.py                                  # imports routes, silkscreen,
 - `finish.py` writes `HomeKey-XIAO-PN7161-revE.kicad_pcb` and `drc.rpt` next to the scripts.
 - Rev F is rev E edited in place (C6 silkscreen and an antenna keep-out zone);
   its `.kicad_pcb` is the source of truth.
+- Rev G is generated from rev F by `build_revG.py` (8-pin J1 for the PN7161 I2C module, I2C
+  pull-ups, re-routed J1 nets): `python3 hardware/scripts/build_revG.py` from the repository.

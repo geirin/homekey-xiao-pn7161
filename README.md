@@ -21,6 +21,7 @@ Runs either [HAP-ESPHome with PN7161 support](https://github.com/geirin/HAP-ESPH
 |---|---|---|
 | [rev E](hardware/rev-E) | XIAO ESP32-C3 (external Wi-Fi FPC antenna) | Built and in daily use (HAP-ESPHome) |
 | [rev F](hardware/rev-F) | XIAO ESP32-C6 (onboard antenna, Thread radio) | Not built yet. Same copper as rev E; C6 pin configuration verified in the firmware |
+| [rev G](hardware/rev-G) | XIAO ESP32-C6, for the PN7161 **I2C** module (antenna on the module) | Draft, not built. Module connector orientation still to be checked |
 
 ## Firmware
 
@@ -80,7 +81,8 @@ which is why IRQ is on D1. HomeKey-ESP32 reboots after saving.
 hardware/
   rev-E/      KiCad PCB, JLCPCB gerbers/BOM/CPL, BOM, preview   (XIAO ESP32-C3)
   rev-F/      KiCad PCB, JLCPCB gerbers/BOM/CPL, BOM, preview   (XIAO ESP32-C6)
-  scripts/    KiCad 7 pcbnew scripts that generated rev E
+  rev-G/      KiCad PCB, JLCPCB gerbers/BOM/CPL, BOM, preview   (XIAO ESP32-C6, PN7161 I2C module)
+  scripts/    KiCad 7 pcbnew scripts that generated rev E and rev G
 enclosure/    STEP/STL for the window enclosure + parametric CadQuery model
 firmware/
   homekey-esp32/  Patch for HomeKey-ESP32 used on this board, build steps
