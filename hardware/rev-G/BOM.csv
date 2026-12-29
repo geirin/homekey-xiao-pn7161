@@ -1,6 +1,6 @@
 Ref,Qty,Value,Assembled by,LCSC/JLCPCB #,Notes
 U1,1,Seeed XIAO ESP32C6 113991254,JLCPCB,C27675191,Onboard Wi-Fi antenna
-J1,1,Molex PicoBlade 53048-0810 right angle THT,JLCPCB,(look up),8 pins in the I2C module's order
+J1,1,Molex PicoBlade 53048-0810 right angle THT,JLCPCB,C293628,8 pins in the I2C module's order
 C1,1,22 uF 25 V X5R 1206,JLCPCB,C12891,VANT bulk
 C2,1,10 uF 25 V X5R 0805,JLCPCB,C15850,3V3 bulk
 C3,1,100 nF 50 V X7R 0603,JLCPCB,C14663,3V3 decoupling

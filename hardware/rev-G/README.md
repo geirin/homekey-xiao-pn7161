@@ -25,7 +25,6 @@ Not built. **Check before ordering:**
   (DWL, SDA, SCL, IRQ, VEN, VDD, GND, VANT), the same as J1. Check with a multimeter.
 - The chip marking: the module board ("PN7160/1 MODULE V2") is shared by the PN7160 and the
   PN7161; only the PN7161 has ECP (Express mode).
-- A JLCPCB part number for J1 (Molex 53048-0810); not filled in yet.
 - The XIAO pins: SDA D1 (GPIO1), SCL D2 (GPIO2), IRQ D3 (GPIO21), VEN D10 (GPIO18). None are
   ESP32-C6 strapping pins (4, 5, 8, 9, 15) or USB pins (12, 13).
 
@@ -42,7 +41,7 @@ PCB Assembly: Top Side, Confirm Parts Placement: Yes.
 | Ref | Part | JLCPCB # | Notes |
 |---|---|---|---|
 | U1 | Seeed XIAO ESP32C6 (113991254) | C27675191 | Extended, check stock |
-| J1 | Molex 53048-0810 | (look up) | Through-hole |
+| J1 | Molex 53048-0810 | C293628 | Extended, through-hole (genuine Molex, matches the footprint) |
 | C1 | 22 µF 1206 | C12891 | Basic |
 | C2 | 10 µF 0805 | C15850 | Basic |
 | C3 | 100 nF 0603 | C14663 | Basic |
