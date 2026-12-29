@@ -1,12 +1,15 @@
 # HomeKey XIAO + PN7161
 
-A small carrier board and window-mount enclosure for
-[HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32): a Seeed XIAO ESP32 and an
-ELECHOUSE PN7161 MINI (SPI) NFC module with native ECP (Express mode).
+A small carrier board and window-mount enclosure for an Apple HomeKey door reader: a Seeed
+XIAO ESP32 and an ELECHOUSE PN7161 MINI (SPI) NFC module with native ECP (Express mode).
+Runs either [HAP-ESPHome with PN7161 support](https://github.com/geirin/HAP-ESPHome) (ESPHome, Home Assistant API) or
+[HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32) (MQTT).
 
 - Fully assembled by JLCPCB, no soldering: plug in the cable and screw it into the enclosure.
-- Works with the standard HomeKey-ESP32 firmware (Reader PN7161, Preset Custom).
-- Apple Watch and iPhone in Express mode, authentication in about 50–100 ms
+- Firmware: [HAP-ESPHome](https://github.com/geirin/HAP-ESPHome) (ready-made YAML for rev E and rev F in
+  [examples/](https://github.com/geirin/HAP-ESPHome/tree/pn7161/examples)), or the standard HomeKey-ESP32 firmware
+  (Reader PN7161, Preset Custom).
+- Apple Watch and iPhone in Express mode, a tap takes about 70 ms
   (measured in the firmware log, rev E).
 - NFC works through a window pane; the enclosure is taped to the inside of the glass.
 
@@ -16,20 +19,23 @@ ELECHOUSE PN7161 MINI (SPI) NFC module with native ECP (Express mode).
 
 | Revision | MCU | Status |
 |---|---|---|
-| [rev E](hardware/rev-E) | XIAO ESP32-C3 (external Wi-Fi FPC antenna) | Built and in daily use |
+| [rev E](hardware/rev-E) | XIAO ESP32-C3 (external Wi-Fi FPC antenna) | Built and in daily use (HAP-ESPHome) |
 | [rev F](hardware/rev-F) | XIAO ESP32-C6 (onboard antenna, Thread radio) | Not built yet. Same copper as rev E; C6 pin configuration verified in the firmware |
 
-## How it works
+## Firmware
 
-From the tap to the door lock, with transport security and the secrets each device holds
-(HomeKey-ESP32 firmware, MQTT over TLS to Home Assistant, door lock over Matter/Thread):
+**[HAP-ESPHome](https://github.com/geirin/HAP-ESPHome) (in daily use).** An ESPHome fork with HomeKey on the PN7161. The reader
+is a HomeKit lock accessory and talks to Home Assistant over the ESPHome API; a tap fires an
+event, and a Home Assistant automation operates the real lock, so the reader needs no
+permission to perform Home Assistant actions. Configuration, flow diagram and test results:
+[PN7161.md](https://github.com/geirin/HAP-ESPHome/blob/pn7161/PN7161.md).
+
+**[HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32).** The original firmware, with
+MQTT over TLS to Home Assistant. A small patch for this board is in
+[firmware/homekey-esp32](firmware/homekey-esp32). Flow with HomeKey-ESP32, with transport
+security and the secrets each device holds:
 
 ![HomeKey flow](docs/homekey-flow.png)
-
-The firmware is HomeKey-ESP32 with a small patch for this board: see
-[firmware/homekey-esp32](firmware/homekey-esp32). An ESPHome-based alternative for the same
-board (HomeKey on the PN7161 through [HAP-ESPHome](https://github.com/geirin/HAP-ESPHome/tree/pn7161),
-no MQTT) is being tested.
 
 ## What you need
 
@@ -42,8 +48,9 @@ no MQTT) is being tested.
 | Enclosure | 3D-printed, see [enclosure](enclosure). M2 screws, VHB tape |
 | Power | 5 V USB-C charger, at least 1 A |
 
-## Firmware settings (Web UI → Hardware)
+## Pins
 
+HAP-ESPHome: already set in the example YAML files. HomeKey-ESP32 (Web UI → Hardware):
 Reader Type **PN7161**, Preset **Custom**:
 
 | Signal | XIAO pin | GPIO C3 (rev E) | GPIO C6 (rev F) |
@@ -55,13 +62,13 @@ Reader Type **PN7161**, Preset **Custom**:
 | IRQ | D1 | 3 | 1 |
 | VEN | D10 | 10 | 18 |
 
-No strapping or USB pins are used. On the C3, GPIO 12–21 are restricted by the firmware,
-which is why IRQ is on D1. The device reboots after saving.
+No strapping or USB pins are used. On the C3, GPIO 12–21 are restricted by HomeKey-ESP32,
+which is why IRQ is on D1. HomeKey-ESP32 reboots after saving.
 
 ## Notes
 
-- **ESP32-C3 RAM:** the firmware does not allow MQTT over TLS and an HTTPS web UI at the
-  same time on the C3. Choose one (MQTT TLS recommended).
+- **ESP32-C3 RAM (HomeKey-ESP32):** the firmware does not allow MQTT over TLS and an HTTPS
+  web UI at the same time on the C3. Choose one (MQTT TLS recommended).
 - **Wi-Fi:** the XIAO ESP32-C3 needs the external FPC antenna. The ESP32-C6 (rev F) has an
   onboard antenna; the board has a copper keep-out under it.
 - **J1 pin order** (pin 1 → 10): VANT, GND, VDD, VEN, IRQ, SCK, MISO, MOSI, NSS, DWL.
@@ -90,7 +97,8 @@ The board was generated with KiCad 7 scripting and has no schematic file; the
 
 ## Acknowledgements
 
-- [HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32) by rednblkx, including the PN7161 driver with ECP.
+- [HomeKey-ESP32](https://github.com/rednblkx/HomeKey-ESP32), [HAP-ESPHome](https://github.com/rednblkx/HAP-ESPHome)
+  and [DigitalDoorKey](https://github.com/rednblkx/DigitalDoorKey) by rednblkx, including the PN7161 driver with ECP.
 - ELECHOUSE PN7161 MINI module and Seeed Studio XIAO ESP32.
 
 This project is not affiliated with Apple, rednblkx, ELECHOUSE or Seeed Studio.
